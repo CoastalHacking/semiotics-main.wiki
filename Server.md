@@ -49,6 +49,7 @@ After:
 -startup
 ../Eclipse/plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
 -EMFStoreHome=/path/to/secure/storage/client/semiotics
+--launcher.library
 ...
 ```
 
@@ -59,6 +60,7 @@ Before:
 ```ini
 -startup
 ../Eclipse/plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
+--launcher.library
 ...
 ```
 
@@ -68,14 +70,43 @@ After:
 -startup
 ../Eclipse/plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
 -profile=test
+--launcher.library
 ...
 ```
 
 ### Superuser
 
+es.properties Settings:
+ emfstore.accesscontrol.authentication.superuser
+
 ### XML-RPC Port
 
+es.properties Settings:
+ emfstore.connection.xmlrpc.port
+
 ### Keystore
+
+es.properties Settings:
+ emfstore.keystore.alias
+ emfstore.keystore.password
+
+## Starting and Stopping
+
+### Mac
+
+Start:
+
+    open ~/bin/semiotics/server/Eclipse.app
+
+Stop:
+
+```bash
+# Get PID
+EMFS_PID=$(ps ax | awk '/bin\/semiotics\/server\/Eclipse\.app/{print $1}')
+
+# kill
+test ! -z "${EMFS_PID}" && kill ${EMFS_PID}
+```
 
 # Appendix
 
