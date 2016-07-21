@@ -18,19 +18,17 @@ The downloaded ZIP contains `Eclipse.app`. Unzip this to a directory of your cho
 
 ### Windows
 
-## Certificate Setup
-
-TODO
-
 ## Configuration
 
-### Directory and Profile Name
+### Data Directory
 
 (See [[this wiki section|Server#eclipseini]] for notes on editing `eclipse.ini`.)
 
 When persisting data, EMFStore server uses a default path of `$EMFSTORE_HOME/server/profiles/$EMFSTORE_PROFILE`, where:
 * `$EMFSTORE_HOME` defaults to `HOME/.emfstore`
-* `$EMFSTORE_PROFILE` defaults to `default
+* `$EMFSTORE_PROFILE` defaults to `default`
+
+#### EMFSTORE_HOME
 
 To modify `$EMFSTORE_HOME`, edit `eclipse.ini` and add the `EMFStoreHome` program argument:
 
@@ -52,6 +50,8 @@ After:
 --launcher.library
 ...
 ```
+
+#### EMFSTORE_PROFILE
 
 To modify `$EMFSTORE_PROFILE`, edit `eclipse.ini` and add the `profile` program argument:
 
@@ -85,6 +85,14 @@ es.properties Settings:
  emfstore.connection.xmlrpc.port
 
 ### Keystore
+
+EMFStore uses a well-known private key by default. To use a different private (and public) key, perform the following steps:
+
+* Generate a new keystore
+
+`keytool -genkey -keyalg RSA -keystore emfstoreServer.keystore -alias semioticsServer`
+
+
 
 es.properties Settings:
  emfstore.keystore.alias
