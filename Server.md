@@ -4,23 +4,19 @@ The server component of Semiotics uses [EMFStore][0] by EclipseSource to persist
 
 Note: EMFStore has not been reviewed by Coastal Hacking for security issues. It runs an XML-RPC web service and presumably deserializes Java objects :)
 
-## Installation
+## Download and Installation
 
-The server supports 64-bit Linux, Mac, and Windows via bundled versions of Eclipse (details about this [here][3]). Releases are available via this repository's [releases][1] page. Download one of the `server` ZIPs (e.g. `server-macosx.cocoa.x86_64.zip`).
+The server supports 64-bit Linux, Mac, and Windows via bundled versions of Eclipse. (Details about Eclipse product bundling [here][3].) Releases are available via this repository's [releases][1] page. Download one of the `server` ZIPs (e.g. `server-macosx.cocoa.x86_64.zip`).
 
 ### Linux
 
-TODO
-
 ### Mac
 
-Extract `Eclipse.app` to a directory of your choice:
+The downloaded ZIP contains `Eclipse.app`. Unzip this to a directory of your choice (via command line):
 
-    unzip ~/Downloads/server-macosx.cocoa.x86_64.zip -d /path/to/some/directory
+    unzip ~/Downloads/server-macosx.cocoa.x86_64.zip -d ~/bin/semiotics/server
 
 ### Windows
-
-TODO
 
 ## Certificate Setup
 
@@ -28,7 +24,52 @@ TODO
 
 ## Configuration
 
-### Home Directory and Profile Name
+### Directory and Profile Name
+
+(See [[this wiki section|Server#eclipseini]] for notes on editing `eclipse.ini`.)
+
+When persisting data, EMFStore server uses a default path of `$EMFSTORE_HOME/server/profiles/$EMFSTORE_PROFILE`, where:
+* `$EMFSTORE_HOME` defaults to `HOME/.emfstore`
+* `$EMFSTORE_PROFILE` defaults to `default
+
+To modify `$EMFSTORE_HOME`, edit `eclipse.ini` and add the `EMFStoreHome` program argument:
+
+Before:
+
+```ini
+-startup
+../Eclipse/plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
+--launcher.library
+...
+```
+
+After:
+
+```ini
+-startup
+../Eclipse/plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
+-EMFStoreHome=/path/to/secure/storage/client/semiotics
+...
+```
+
+To modify `$EMFSTORE_PROFILE`, edit `eclipse.ini` and add the `profile` program argument:
+
+Before:
+
+```ini
+-startup
+../Eclipse/plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
+...
+```
+
+After:
+
+```ini
+-startup
+../Eclipse/plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
+-profile=test
+...
+```
 
 ### Superuser
 
@@ -42,9 +83,27 @@ TODO
 
 ### eclipse.ini
 
+The `eclipse.ini` file contains configurations passed to EMFStore when it starts.
+
+Example:
+
+```ini
+-startup
+../Eclipse/plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
+--launcher.library
+../Eclipse/plugins/org.eclipse.equinox.launcher.cocoa.macosx.x86_64_1.1.300.v20150602-1417
+-vmargs
+-XstartOnFirstThread
+-Dorg.eclipse.swt.internal.carbon.smallFonts
+```
+
 #### Linux
 
 #### Mac
+
+To access `eclipse.ini`:
+* Right click on the `Eclipse.app` file and select `Show Package Contents`
+* Navigate to `Contents` &rarr; `Eclipse` and double-click on `eclipse.ini`
 
 #### Windows
 
