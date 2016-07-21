@@ -2,7 +2,7 @@
 
 The server component of Semiotics uses [EMFStore][0] by EclipseSource to persist [EMF models][2]. The server itself is a packaged version of EMFStore containing the Semiotics models, so most-if-not-all of its configuration is via EMFStore's configuration.
 
-Note: EMFStore has not been reviewed by Coastal Hacking for security issues. It runs an XML-RPC web service and presumably deserializes Java objects :)
+Note: EMFStore has not been reviewed by Coastal Hacking for security issues. It runs an XML-RPC web service and RIM, so yeah mitigate the risk :)
 
 ## Download and Installation
 
@@ -28,8 +28,6 @@ When persisting data, EMFStore server uses a default path of `$EMFSTORE_HOME/ser
 * `$EMFSTORE_HOME` defaults to `HOME/.emfstore`
 * `$EMFSTORE_PROFILE` defaults to `default`
 
-#### EMFSTORE_HOME
-
 To modify `$EMFSTORE_HOME`, edit `eclipse.ini` and add the `EMFStoreHome` program argument:
 
 Before:
@@ -50,8 +48,6 @@ After:
 --launcher.library
 ...
 ```
-
-#### EMFSTORE_PROFILE
 
 To modify `$EMFSTORE_PROFILE`, edit `eclipse.ini` and add the `profile` program argument:
 
@@ -76,27 +72,60 @@ After:
 
 ### Superuser
 
+(Refer to the [[Data Directory|Server#data-directory]] section for information on the server's default data directory and how to change it.)
+
+Modify `$DATA_DIRECTORY/conf/es.properties` and update the following properties:
+
 es.properties Settings:
  emfstore.accesscontrol.authentication.superuser
 
 ### XML-RPC Port
+
+(Refer to the [[Data Directory|Server#data-directory]] section for information on the server's default data directory and how to change it.)
+
+Modify `$DATA_DIRECTORY/conf/es.properties` and update the following properties:
 
 es.properties Settings:
  emfstore.connection.xmlrpc.port
 
 ### Keystore
 
-EMFStore uses a well-known private key by default. To use a different private (and public) key, perform the following steps:
+By default, EMFStore uses a well-known private key protected by the password of `123456`. To use a different private (and public) key and password, generate a new keystore. (Refer to the [[Data Directory|Server#data-directory]] section for information on the server's default data directory and how to change it.)
 
-* Generate a new keystore
+```bash
+rm $DATA_DIRECTORY/emfstoreServer.keystore
+keytool -genkey -keyalg RSA -keystore $DATA_DIRECTORY/emfstoreServer.keystore -alias semiotics
+```
 
-`keytool -genkey -keyalg RSA -keystore emfstoreServer.keystore -alias semioticsServer`
+Modify `$DATA_DIRECTORY/conf/es.properties` and update the following properties:
+* `emfstore.keystore.alias`
+* `emfstore.keystore.password`
 
+Example:
 
+```ini
+...
+# Defines the alias of the main server certificate stored in the keystore.
+# Options: any alias allowed in the keystore
+# Default: dependent of the used certificate
+#
+emfstore.keystore.alias = semiotics
 
-es.properties Settings:
- emfstore.keystore.alias
- emfstore.keystore.password
+# Password for the selected certificate.
+# Options: any password
+# Default: dependent of the used certificate
+#
+emfstore.keystore.password = BDMw7n<GpMGtQU4Z#ogFQDATGuRFAGpYyUyRoez
+...
+```
+
+Finally, export the public key so it can be imported into the Semiotics clients:
+
+```shell
+keytool -export -rfc -keystore $DATA_DIRECTORY/emfstoreServer.keystore -alias semiotics -file $DATA_DIRECTORY/emfstoreServer.public-key
+Enter keystore password:
+Certificate stored in file <[...]/emfstoreServer.public-key>
+```
 
 ## Starting and Stopping
 
