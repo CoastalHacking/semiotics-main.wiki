@@ -74,19 +74,46 @@ After:
 
 (Refer to the [[Data Directory|Server#data-directory]] section for information on the server's default data directory and how to change it.)
 
-Modify `$DATA_DIRECTORY/conf/es.properties` and update the following properties:
+EMFStore uses the default user name of `super` with a password of `super`. ([Issue #5][4] tracks not having a default password.) To change the password, edit `$DATA_DIRECTORY/conf/es.properties` and update the `emfstore.accesscontrol.authentication.superuser.password` property. To change the username, change the `emfstore.accesscontrol.authentication.superuser` property.
 
-es.properties Settings:
- emfstore.accesscontrol.authentication.superuser
+Example:
+
+```ini
+#
+# Authentication
+#
+
+# Defines the name of the super user. The super user will be created on server startup if not present.
+# If the super user is deleted while runtime, you have to restart the server in order to restore it.
+# Options: Any name
+# Default: "super"
+#
+emfstore.accesscontrol.authentication.superuser = admin
+
+# The password for the super user account.
+# Options: Any password
+# Default: "super"
+#
+emfstore.accesscontrol.authentication.superuser.password = ,4FxaHcmwefCqtTq7X;LAoqgPekojHcVhKLNEPd
+```
 
 ### XML-RPC Port
 
 (Refer to the [[Data Directory|Server#data-directory]] section for information on the server's default data directory and how to change it.)
 
-Modify `$DATA_DIRECTORY/conf/es.properties` and update the following properties:
+EMFStore uses a default port of `8080` for its XML-RPC service. To change this, edit  `$DATA_DIRECTORY/conf/es.properties` and update the `emfstore.connection.xmlrpc.port` property.
 
-es.properties Settings:
- emfstore.connection.xmlrpc.port
+Example:
+
+```ini
+# Defines the Port for the XML RPC server. Normally we want to use the "442" HTTPS port. However, on 
+# Linux/Unix based systems lower ports (<1024) are restricted. One workaround for these operating systems is to 
+# listen on higher port and to setup a port forward from 443 to the specified port.
+# Options: Any possible port
+# Default: [RV] "443", [DV] "8080"
+#
+emfstore.connection.xmlrpc.port= 5443
+```
 
 ### Keystore
 
@@ -180,3 +207,4 @@ To access `eclipse.ini`:
 [1]: https://github.com/CoastalHacking/semiotics-main/releases
 [2]: https://eclipse.org/modeling/emf/
 [3]: http://www.vogella.com/tutorials/EclipseProductDeployment/article.html
+[4]: https://github.com/CoastalHacking/semiotics-main/issues/5
